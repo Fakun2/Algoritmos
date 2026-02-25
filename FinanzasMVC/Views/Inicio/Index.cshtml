@@ -1,0 +1,32 @@
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<h2 class="mb-4">Resumen de Finanzas Personales</h2>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card card-resumen">
+            <div class="card-body">
+                <h6>Total Ingresos</h6>
+                <h4 class="text-success">$ @ViewBag.TotalIngresos</h4>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card card-resumen">
+            <div class="card-body">
+                <h6>Total Gastos</h6>
+                <h4 class="text-danger">$ @ViewBag.TotalGastos</h4>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card card-resumen">
+            <div class="card-body">
+                <h6>Balance</h6>
+                <h4 class="text-primary">$ @ViewBag.Balance</h4>
+            </div>
+        </div>
+    </div>
+</div>
