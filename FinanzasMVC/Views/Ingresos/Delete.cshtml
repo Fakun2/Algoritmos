@@ -1,0 +1,18 @@
+@model IngresoDto
+@{
+    ViewData["Title"] = "Eliminar Ingreso";
+}
+
+<h2>Eliminar ingreso</h2>
+<p>¿Seguro que desea eliminar este ingreso?</p>
+<ul>
+    <li><strong>Descripción:</strong> @Model.Descripcion</li>
+    <li><strong>Monto:</strong> $ @Model.Monto</li>
+    <li><strong>Fecha:</strong> @Model.Fecha.ToString("dd/MM/yyyy")</li>
+</ul>
+
+<form asp-action="Delete" method="post">
+    <input asp-for="Id" type="hidden" />
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

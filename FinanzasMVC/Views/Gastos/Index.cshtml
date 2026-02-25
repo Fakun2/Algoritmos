@@ -1,0 +1,36 @@
+@model IEnumerable<GastoDto>
+@{
+    ViewData["Title"] = "Gastos";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Listado de Gastos</h2>
+    <a asp-action="Create" class="btn btn-primary">Nuevo gasto</a>
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Descripción</th>
+            <th>Monto</th>
+            <th>Fecha</th>
+            <th>Categoría</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Descripcion</td>
+            <td>$ @item.Monto</td>
+            <td>@item.Fecha.ToString("dd/MM/yyyy")</td>
+            <td>@item.NombreCategoria</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Editar</a>
+                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Eliminar</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
